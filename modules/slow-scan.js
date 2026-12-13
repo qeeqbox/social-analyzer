@@ -5,15 +5,18 @@ import async from 'async'
 import sanitizeHtml from 'sanitize-html'
 import firefox from 'selenium-webdriver/firefox.js'
 import {Builder,By} from 'selenium-webdriver'
-import path from 'path'
 import engine from './engine.js'
-import {createRequire} from 'node:module';
+import {download as downloadGeckodriver} from 'geckodriver'
 
-const require = createRequire(import.meta.url);
+async function create_local_driver () {
+  const options = new firefox.Options().headless().windowSize({
+    width: 640,
+    height: 480
+  })
+  const geckodriverPath = await downloadGeckodriver()
+  const service = new firefox.ServiceBuilder(geckodriverPath).build()
 
-if (process.platform === 'win32') {
-  const package_path = path.join(path.dirname(require.resolve('geckodriver')), '..')
-  process.env.PATH = process.env.PATH + ';' + package_path
+  return firefox.Driver.createSession(options, service)
 }
 
 async function find_username_advanced (req) {
@@ -44,13 +47,7 @@ async function find_username_site (uuid, username, options, site) {
       helper.log_to_file_queue(uuid, '[Checking] ' + helper.get_site_from_url(site.url))
       let driver
       if (helper.grid_url === '') {
-        driver = new Builder()
-          .forBrowser('firefox')
-          .setFirefoxOptions(new firefox.Options().headless().windowSize({
-            width: 640,
-            height: 480
-          }))
-          .build()
+        driver = await create_local_driver()
       } else {
         driver = new Builder()
           .forBrowser('firefox')
@@ -195,5 +192,6 @@ async function find_username_site (uuid, username, options, site) {
 }
 
 export default{
-  find_username_advanced
+  find_username_advanced,
+  create_local_driver
 }

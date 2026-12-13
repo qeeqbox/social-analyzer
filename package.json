@@ -9,6 +9,7 @@
   "scripts": {
     "lint": "eslint test/node",
     "test": "node --test",
+    "test:browser": "RUN_BROWSER_TESTS=1 node --test test/node/browser.test.js",
     "start": "node app.js --gui"
   },
   "dependencies": {
@@ -20,7 +21,7 @@
     "express-async-errors": "3.1.1",
     "follow-redirects": "^1.16.3",
     "franc": "^6.2.0",
-    "geckodriver": "^3.0.1",
+    "geckodriver": "8.0.0",
     "generatorics": "1.1.0",
     "html-to-text": "8.2.0",
     "https-proxy-agent": "5.0.1",
