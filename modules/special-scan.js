@@ -1,5 +1,6 @@
 import helper from './helper.js'
 import async from 'async'
+import firefox from 'selenium-webdriver/firefox.js'
 import {Builder,By,Key} from 'selenium-webdriver'
 
 async function find_username_special (req) {
